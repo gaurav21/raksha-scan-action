@@ -1,0 +1,37 @@
+name: 'RAKṢĀ Security Scan'
+description: 'Scan code for security vulnerabilities with Avyay RAKṢĀ'
+branding:
+  icon: 'shield'
+  color: 'orange'
+inputs:
+  api_url:
+    description: 'RAKṢĀ API URL (default: cloud)'
+    default: 'https://raksha-449012790678.asia-southeast1.run.app'
+  severity_threshold:
+    description: 'Fail on this severity or higher (critical, high, medium, low)'
+    default: 'high'
+  sarif_output:
+    description: 'Path for SARIF output file'
+    default: 'raksha-results.sarif'
+outputs:
+  findings_count:
+    description: 'Total findings count'
+  critical_count:
+    description: 'Critical severity count'
+  sarif_file:
+    description: 'Path to SARIF output'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - run: pip install requests
+      shell: bash
+    - run: python ${{ github.action_path }}/scan.py
+      shell: bash
+      env:
+        RAKSHA_API_URL: ${{ inputs.api_url }}
+        SEVERITY_THRESHOLD: ${{ inputs.severity_threshold }}
+        SARIF_OUTPUT: ${{ inputs.sarif_output }}
+        GITHUB_WORKSPACE: ${{ github.workspace }}
