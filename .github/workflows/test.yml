@@ -1,0 +1,23 @@
+name: Test RAKṢĀ Action
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Test RAKṢĀ Action (Self-test)
+        uses: ./
+        with:
+          severity_threshold: medium
+          
+      - name: Upload SARIF to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: raksha-results.sarif
+        if: always()
